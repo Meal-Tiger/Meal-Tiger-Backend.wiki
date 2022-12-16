@@ -70,7 +70,22 @@ The bare minimum to start the application is to configure the database connectio
 
 As the backend application does not support TLS Encryption, it is highly recommended to run it behind a reverse proxy setup. We recommend using nginx.
 
-A reference configuration will follow.
+#### Example configuration
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name api.example.com;
+    
+    ssl_certificate /path/to/ssl-certificate;
+    ssl_certificate_key /path/to/private-key;
+    
+    location / {
+        proxy_pass http://localhost:8080;
+    }
+}
+
+```
 
 ## Containerized (Docker/Podman) [Recommended]
 
