@@ -1,8 +1,6 @@
-## How to build
+# Dependencies
 
-### Dependencies
-
-#### Build Dependencies
+## Build Dependencies
 
 For building this project you need to have java 17 or newer installed. Depending on your operating system, steps may vary.
 Therefore, the below installation instructions might not apply.
@@ -21,12 +19,12 @@ Fedora:
 $ sudo dnf install -y java-17
 ```
 
-#### Runtime Dependencies
+## Runtime Dependencies
 
 For using the application a running instance of MongoDB is needed. For installation instructions regarding MongoDB,
 see: [MongoDB Documentation](https://www.mongodb.com/docs/manual/installation/).
 
-### The building process
+# The building process
 
 After cloning the repository you may run the following command within the project's folder:
 
