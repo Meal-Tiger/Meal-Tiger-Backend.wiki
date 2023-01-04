@@ -81,4 +81,31 @@ GraphQL was not an option as we already decided to use Spring whose GraphQL impl
 
 We decided againt SOAP as it is regarded outdated in some circles and because we wanted to work on some more up to date technologies like JSON, JWT, OIDC and well, REST.
 
+# Persistence and Database Integration
+
+To persist our data, we opted to use mongoDB. This goes inline with our other decision to opt for more modern solutions.
+MongoDB is a document based database, so its workings are not too different from a object oriented programming language. This means, that something like ORM (Object-Relational Mapping) is not really needed - or at least not such sophisticated measures. 
+
+To integrate the database in our application we used the package spring-data-mongodb. It aims to provide a similar experience to regular JPA Repositories found in other Spring Database Packages. 
+
+## How does it work?
+
+Springs way of dealing with the mongo database is pretty straight forward. However, it is not really easy to understand for "normal" Java developers. Firstly, we needed to tell Spring how to access the database. Therefore, we implemented the Bean MongoClientConfiguration. It is also possible to define everything inside this class through the application.properties file Spring normally uses to configure its application. But as we opted to create our own configuration service, we also decided to implement all these configuration beans in code.
+
+Once the configuration is done and the package where the mongoDB Repositories reside in is defined through the EnableMongoRepositories annotation, one may create the repositories in this package. The "new" thing for every "normal" Java developer at this point is that we do not declare a class but rather an interface. But how does that work?
+
+### Repositories
+
+Well, Spring is so kind to automatically implement the repository method at runtime. This repository is then injected either into fields annotated with the Autowired annotation or through the constructor of a bean. But that's not all - we can also define methods inside the repository that should be implemented through Spring at runtime. This is how we added the methods "findRecipesByTitleContainingIgnoreCase" and "findRecipesByTitleContaining". Spring knows what to do with these definitions to their rather cryptic names. The syntax for those names is tightly outlined in Spring's documentation (See: [Spring Data Repositories Documentation](https://docs.spring.io/spring-data/mongodb/docs/current/reference/html/#repositories.query-methods.details)). Whenever Spring "sees" such a method in the repository interface, it creates the needed mongoDB CRUD queries (See: https://www.mongodb.com/docs/manual/crud/). But how does Spring know how these documents will look like?
+
+### Documents
+
+Therefore, one needs to implement a class outlining the way such a mongoDB document should look like. Such a class must be annotated by the Document annotation which also defines in which collection the document goes. MongoDB collections are analog to tables in relational databases. The Id annotation then defines the Id of the document. With the Indexed annotation one can define an index for the document - with similar effect to indexes in relational databases.
+
+### Repositories and documents in our project
+
+Our documents are defined within the package com.mealtiger.backend.database.model, while our repositories are defined in the package com.mealtiger.backend.database.repository.
+
+ 
+
 
