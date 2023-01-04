@@ -65,4 +65,20 @@ These two independent container images can be pulled from the following URIs:
 - development: `ghcr.io/meal-tiger/meal-tiger-backend:development` 
 - main: `ghcr.io/meal-tiger/meal-tiger-backend:main`
 
+# API Decisions
+
+The API documentation can be found on the REST API page in this wiki.
+However, we want to elaborate our decisions about the API.
+ 
+We chose to use a synchronous API because it fits our use-case better in many ways:
+- We need reliable answers from the server
+- We do not have a real-time application like a game that needs as many updates as possible
+
+Now, the choices that were up to decide pretty much were:
+Do we use GraphQL, REST or SOAP?
+
+GraphQL was not an option as we already decided to use Spring whose GraphQL implementation reached stable status only in May 2022. Thus, there are not too many resources online about it.
+
+We decided againt SOAP as it is regarded outdated in some circles and because we wanted to work on some more up to date technologies like JSON, JWT, OIDC and well, REST.
+
 
