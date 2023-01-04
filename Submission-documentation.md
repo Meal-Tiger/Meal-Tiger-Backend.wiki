@@ -30,7 +30,7 @@ Branches can be either created through the GitHub issue menu or created locally 
 - main: The main branch is our production-ready branch. Everything that is on main should be stable so that everyone can use it according to the instructions found in the wiki and the readme file.
 - development: This branch is used for the current development status. Everything on this branch should work perfectly fine, however it may not be as thoroughly tested as code on the main branch.
 - feature branches: These branches are the only branches that are not marked by a signal keyword. They are dedicated to be used for implementing new features or solve bugs. They may only be merged into the development branch
-- release branches: release branches are branches on which a new release is prepared. Only minor changes to the codebase should be made there, preferably none. Also, this is the only branch where the CHANGELOG.md and README.md is updated.
+- release branches: release branches are branches on which a new release is prepared. Only minor changes to the codebase should be made there, preferably none. Also, this is the only branch where the CHANGELOG.md and README.md is updated. Also, the version in pom.xml should be updated.
 - hotfix branches: in an ideal world these wouldn't have to exist. But mistakes happen... every once in a while a major bug sneaks either into a release branch or even the main branch. These bugs can be fixed through hotfix branches.
 
 ## 3. Pull request
@@ -44,7 +44,7 @@ To tidy up after merging a branch into development, the feature branch is always
 
 ## Release a new version
 
-As mentioned before a release branch is used for that. Once a release is deemed to be ready, it is merged into main. Also, all changes on the release branch are merged into development afterwards.
+As mentioned before a release branch is used for that. To document the release process, a release pull request is opened. Once a release is deemed to be ready, it is merged into main. Also, all changes on the release branch are merged into development afterwards.
 Release branches are not deleted, so that they are still available for testing out / using older versions of out application.
 However, we also create tags and github releases with ready-made jar-packages.
 
