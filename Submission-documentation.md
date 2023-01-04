@@ -81,6 +81,25 @@ GraphQL was not an option as we already decided to use Spring whose GraphQL impl
 
 We decided againt SOAP as it is regarded outdated in some circles and because we wanted to work on some more up to date technologies like JSON, JWT, OIDC and well, REST.
 
+# The Spring Framework and Spring Boot
+
+We chose to use the Spring Framework in combination with Spring Boot, because we wanted to continue using Java as that is the programming language we were most comfortable with. Also, Spring is widely used in enterprise environment - so, it could also benefit ourselves learning about it.
+
+## What is the difference between the Spring Framework and Spring Boot?
+
+Spring Boot is just a dependency management solution. That way, one does not need to fiddle around with too many dependencies. Also, Spring Boot Projects can be quickly started using the [Spring Initializr](https://start.spring.io/).
+However, the Spring Framework is a jack of all trades - so to say. It integrates many different use-cases and makes it incredibly convenient to work with it. However, in our experience it has a steep learning curve when one has only learned about vanilla java - it is almost like learning a completely new language.
+
+## Dependency injection in Spring
+
+Normally, when building an application in Java you link your components through measures of OOP. To some extend that is also the case with Spring - and it by no means prohibits using it that way. However, when using Spring, it does that for you. You just need to define so-called Beans. Beans are classes annotated with either the Component, or Service annotation. They are automatically scanned for by Spring and loaded into the Application Context. Whenever one is needed it is automatically injected into a field annotated with the Autowired annotation or into a constructor of another Bean. This is also call IoC (Inversion of Control).
+
+### Factories with Dependency Injection
+
+The factory pattern is widely used in OOP. Spring also has a way of handling factories - through FactoryBeans. These are tightly defined classes that need to implement the FactoryBean interface. The FactoryBean interface defines three methods: The getObject method - which returns the object constructed by the factory, the getObjectType method - which returns the constructed objects' type and the isSingleton method which defines whether Spring should only construct the constructed objects' once. The Beans can then be defined in a Configuration-class or in a XML-Configuration file.
+
+In our project we used such a factory in the com.mealtiger.backend.imageio package.
+
 # Persistence and Database Integration
 
 To persist our data, we opted to use mongoDB. This goes inline with our other decision to opt for more modern solutions.
