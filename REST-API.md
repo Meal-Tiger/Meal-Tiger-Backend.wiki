@@ -1,8 +1,3 @@
-# About the REST API
-
-As of version 2.0.0, our API supports adding, removing and editing recipes through the '/recipes' endpoint. Images can be uploaded or deleted on the '/images' endpoint and user information can be gathered from the '/user' endpoint. For more information, consult our current OpenAPI-Specification: 
-
-```yaml
 openapi: 3.0.0
 info:
   version: 2.0.0
@@ -214,19 +209,6 @@ paths:
     get:
       description: Get average rating for recipe
       operationId: getAverageRating
-      parameters:
-        - in: query
-          name: size
-          schema:
-            type: integer
-          required: false
-          description: defines maximum items per page.
-        - in: query
-          name: page.
-          schema:
-            type: integer
-          required: false
-          description: defines which page shall be returned
       tags:
         - recipes
       responses:
@@ -259,6 +241,19 @@ paths:
     get:
       description: Get all ratings for recipe
       operationId: getRatings
+      parameters:
+        - in: query
+          name: size
+          schema:
+            type: integer
+          required: false
+          description: defines maximum items per page.
+        - in: query
+          name: page
+          schema:
+            type: integer
+          required: false
+          description: defines which page shall be returned
       tags:
         - recipes
       responses:
@@ -1080,6 +1075,3 @@ tags:
     description: Image API
   - name: user
     description: User API
-```
-
-In case you want to know about older version of the Meal-Tiger Backend, please consult the older revisions of this wiki page.
