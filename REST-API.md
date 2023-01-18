@@ -1,3 +1,6 @@
+As of version 2.0.0, our API supports adding, removing and editing recipes through the '/recipes' endpoint. Images can be uploaded or deleted on the '/images' endpoint and user information can be gathered from the '/user' endpoint. For more information, consult our current OpenAPI-Specification:
+
+```yaml
 openapi: 3.0.0
 info:
   version: 2.0.0
@@ -1075,3 +1078,4 @@ tags:
     description: Image API
   - name: user
     description: User API
+```
