@@ -89,4 +89,129 @@ server {
 
 ## Containerized (Docker/Podman) [Recommended]
 
-Installation instructions coming soon.
+### Docker Compose File for whole application
+
+```yaml
+version: '3.1'
+
+networks:
+  meal-tiger:
+    external: true
+  keycloak:
+services:
+  ############
+  # FRONTEND #
+  ############
+  frontend:
+      image: ghcr.io/meal-tiger/meal-tiger-frontend:development
+      restart: always
+      networks:
+        - meal-tiger
+      ports:
+        - 1000:80
+      environment:
+        REACT_APP_API_URL: ${BACKEND_URL}
+        REACT_APP_OIDC_CONFIGURATION_ENDPOINT: https://${KEYCLOAK_DOMAIN}/realms/master/.well-known/openid-configuration
+        REACT_APP_CLIENT_ID: ${KEYCLOAK_OIDC_CLIENT_ID}
+  ###########
+  # BACKEND #
+  ###########
+  backend:
+    image: ghcr.io/meal-tiger/meal-tiger-backend:development
+    restart: always
+    networks:
+      - meal-tiger
+    ports:
+      - 2000:8080
+    volumes:
+      - ${BACKEND_VOLUME}/config:/config
+      - ${BACKEND_VOLUME}/images:/images
+    environment:
+      # Database configuration
+      DBURL: 'mongodb://${MONGO_DB_USERNAME}:${MONGO_DB_PASSWORD}@mongodb:27017/'
+      DB: 'mealtiger'
+      # OpenID Connect configuration
+      OIDC_AUTHENTICATION_PROVIDER_URL: https://${KEYCLOAK_DOMAIN}/realms/master
+      # Image processing
+      IMAGE_PATH: '/images/'
+      # Log level
+      LOGLEVEL: 'INFO'
+    extra_hosts:
+      - "${KEYCLOAK_DOMAIN}:host-gateway"
+    depends_on:
+        - keycloak
+        - mongodb
+  ###########
+  # MONGODB #
+  ###########
+  mongodb:
+    image: mongo:4.4.6
+
+    restart: always
+    networks:
+      - meal-tiger
+    ports:
+      - 27017:27017
+    environment:
+      # Credentials
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_DB_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_DB_PASSWORD}
+    volumes:
+      - ${MONGO_DB_VOLUME}:/data/db
+  ##############
+  # POSTGRESDB #
+  ##############
+  postgresDB:
+      image: docker.io/postgres
+      volumes:
+        - ${POSTGRES_DB_VOLUME}:/var/lib/postgresql/data
+      networks:
+        - keycloak
+      environment:
+        POSTGRES_DB: keycloakDB
+        POSTGRES_USER: keycloak
+        POSTGRES_PASSWORD: ${POSTGRES_DB_PASSWORD}
+  ###########
+  # KEYCLOAK #
+  ###########
+  keycloak:
+      image: keycloak-custom-dev:latest
+      volumes:
+        - ${KEYCLOAK_THEME_VOLUME}:/opt/keycloak/themes
+      networks:
+        - meal-tiger
+        - keycloak
+      environment:
+        #Database Configuration
+        KC_DB: keycloakDB
+        KC_DB_URL: 'jdbc:postgresql://postgresDB/keycloakDB'
+        KC_DB_USERNAME: keycloak
+        KC_DB_PASSWORD: ${POSTGRES_DB_PASSWORD}
+        KC_DB_SCHEMA: public
+        #Hostname Configuration
+        KC_HOSTNAME: ${KEYCLOAK_DOMAIN}
+        KC_HOSTNAME_STRICT: 'false'
+        KC_PROXY: edge
+        #Admin Credentials
+        KEYCLOAK_USER: admin
+        KEYCLOAK_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+        KEYCLOAK_ADMIN: admin
+        KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      ports:
+        - 8082:8080
+      depends_on:
+        - postgresDB
+volumes:
+  keycloak-db-data:
+      driver: local
+```
+
+### How to install the application using docker
+
+1. Define all variables in the docker-compose.yml through a .env file. 
+2. Run `docker-compose up -d`
+3. Configure a nginx reverse proxy to access your application. You should have the following configurations:
+    - Keycloak (auth.yourdomain.com)
+    - Backend (api.yourdomain.com)
+    - Frontend (www.yourdomain.com)
+4. Restart the application stack. Now, everything should run as intended.
