@@ -81,6 +81,34 @@ GraphQL was not an option as we already decided to use Spring whose GraphQL impl
 
 We decided againt SOAP as it is regarded outdated in some circles and because we wanted to work on some more up to date technologies like JSON, JWT, OIDC and well, REST.
 
+# Architecture
+
+## Architectural Decisions
+
+The first and biggest architectural decision was how we would want to relate the front- and backend with each other. 
+
+We opted for a stack-based architecture. That was just the most logical option for a single-page application that has to communicate with a database via a REST-API. However, later on we decided to use OpenID Connect for authentication purposes. This changed things a little. As both the frontend and the backend would communicate with the Authentication Provider, it broke our original idea of having a purely stack-based architectur. We even thought of tunneling the authentication provider through our backend - just to be stack-based. But we soon realized that was not a great idea as it would introduce latency (although not too much) and would make it way more complicated to understand what is going on (and it would in some way even break with the DRY-principle). And last but not least, it wouldn't even benefit the functionality of the project.
+
+So, we decided to ditch our stack-based approach and go for a hybrid where we'd complement our stack-based application with the external authentication provider on the side:
+
+![Stack-Based architecture of frontend, backend, mongoDB - complemented by the Keycloak Authentication Provider and its postgresql-database on the side](https://user-images.githubusercontent.com/44505808/215535088-8187d86a-a8a4-4554-8c8f-91b94d7942a9.png)
+
+Note: Although technically every OpenID Connect Provider is compatible with our application, we decided to display this sample configuration with a Keycloak Authentication Provider as this is the configuration we use on our own development system.
+
+## Backend architecture
+
+### Image Processing
+
+For image processing we used a factory pattern. The ImageAdapter Interface is implemented by each adapter implementing a different image format. Once implemented they can be constructed though the ImageAdapterFactory. However, as we use the Spring Framework we don't call the Factory nor its methods ourselves but rather tell Spring how to construct the beans itself. We explain how that works down below.
+
+![Image Processing](https://user-images.githubusercontent.com/44505808/215537678-b7d1cf77-d6c8-42ee-9bad-9e5e8ad13594.png)
+
+### Request - Response Interfaces
+
+To conveniently construct the different DTOs for our database objects, we decided to implement interfaces which declare methods that convert one object into another one. We could have done that through the Converter-scheme Spring uses (as seen in the [com.mealtiger.backend.authentication.CustomJwtAuthenticationConverter](https://github.com/Meal-Tiger/Meal-Tiger-Backend/blob/main/src/main/java/com/mealtiger/backend/authentication/CustomJwtAuthenticationConverter.java) class) but decided for a more vanilla java style as it would provide more ease of use and would be more expandable later on.
+
+![Respone and Request interfaces](https://user-images.githubusercontent.com/44505808/215538480-e7c5bb2b-9cb2-45a5-8b07-64049efc3782.png)
+
 # The Spring Framework and Spring Boot
 
 We chose to use the Spring Framework in combination with Spring Boot, because we wanted to continue using Java as that is the programming language we were most comfortable with. Also, Spring is widely used in enterprise environment - so, it could also benefit ourselves learning about it.
