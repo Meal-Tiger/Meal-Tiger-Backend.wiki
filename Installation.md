@@ -47,16 +47,21 @@ Instructions on how to install MongoDB on macOS can be found here: [macOS Instal
 ### Important information
 
 Our application is most regularly tested with Eclipse Temurin, so we generally recommend the use of it. However, it should also run on all other HotSpot-based JDKs. 
-If you are going to use OpenJ9-based JDK distributions you are doing this on your own risk. 
-We only test our application with the Hotspot JVM provided by Adoptium Temurin, OpenJDK and Amazon Corretto.
+If you are going to use OpenJ9-based JDK distributions you are doing this on your own risk.
+
+We only assume flawless operation with the Hotspot JVM provided by Adoptium Temurin. We also tested OpenJDK and Amazon Corretto and they seemed to work fine.
+
+### Installing Keycloak
+
+Although all standard conform OpenID Connect authentication providers should work with the application to some extend (Further information can be found on the "Building from source"), we suggest using Keycloak. For information about how to setup Keycloak consult the [Keycloak Documentation](https://www.keycloak.org/server/containers) and our wiki page "Keycloak Setup".
 
 ### Starting the application
 
 To start the application copy its jar (which you can obtain under the 'Release'-category on GitHub) into a new folder and open a terminal (or PowerShell on Windows). Navigate to the folder you created and run the following command:
 
-`java -jar backend-1.x.x.jar`
+`java -jar backend-2.x.x.jar`
 
-_Replace 1.x.x with the version you downloaded_
+_Replace 2.x.x with the version you downloaded_
 
 The application should now generate the configuration files and close automatically.
 
