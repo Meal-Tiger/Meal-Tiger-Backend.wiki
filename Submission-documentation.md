@@ -113,6 +113,41 @@ Almost every aspect of our application(s) is documented. However, they can all b
 - Comments: Within the code and through generating the javadocs
 - Submission documentation: This GitHub-Wiki-Page
 
+# Build Management
+
+## Backend
+
+We used maven as our build management system. 
+
+### Building
+
+Our application can be built as a (layered) JAR-File, which can be retrieved by running `mvn package --file pom.xml` in the repository root. However, the recommended way of using our application is through a (docker) container. An image can be built through the provided Dockerfile. One could also build such an image through the command `mvn spring-boot:build-image`, however this method proved to be a bit buggy and to not work with Podman, so we decided to provide a Dockerfile which should work for every docker-compatible system.
+
+## Frontend
+
+We used npm for build management. How to run and build the frontend application is descriped in the Frontend-Repository's wiki and README file.
+
+### Testing
+
+We also used maven to control our testing. There are a few commands to run our tests and/or get informations about them.
+
+Running unit tests: `mvn test`
+Running integration tests: `mvn verify`
+Getting jacoco code coverage report: `mvn test jacoco:report` or `mvn verify jacoco:report`, respectively
+
+#### Test coverage
+
+We tried to maximize test coverage (of course without sacrificing test thoroughness). However, there were some obstacles in the way:
+
+1. Our configuration solution, which we had to mock multiple times. However, due to the sheer massive amount of configuration parameter combinations it was unfeasible to test all of them.
+2. Spring Framework: Oftentimes, it was really hard to mock all components Spring is managing to test our code independently.
+
+Nonetheless, we achieved a - what we would call - acceptable unit test coverage of aroung 80-90% on model and controller. When we add unit tests to the equation, this number rises a bit more. However, we decided that some methods were either unfeasible to be tested (e.g. the various configuration parameters of the image conversion functionality) or unnecessary to test (e.g. the CORS configuration, the authentication configuration or getter- and setter-methods) as any unit test on these methods would result in poorly maintainable tests that would hinder additions to these methods and classes. 
+
+## Frontend
+
+We used JEST and the React testing library for testing our components. How these tests can be run is documented in the Frontend-Repository's wiki.
+
 # API Decisions
 
 The API documentation can be found on the REST API page in this wiki.
