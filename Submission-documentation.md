@@ -180,6 +180,10 @@ Note: Although technically every OpenID Connect Provider is compatible with our 
 
 ## Backend architecture
 
+### Package Overview (without relations for better readability)
+
+![Packages](https://user-images.githubusercontent.com/44505808/218279823-2b4d2b0b-4c1a-41de-957a-e3242ca87406.png)
+
 ### Image Processing
 
 For image processing we used a factory pattern. The ImageAdapter Interface is implemented by each adapter implementing a different image format. Once implemented they can be constructed though the ImageAdapterFactory. However, as we use the Spring Framework we don't call the Factory nor its methods ourselves but rather tell Spring how to construct the beans itself. We explain how that works down below.
