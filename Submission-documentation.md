@@ -3,6 +3,38 @@
 Meal-Tiger was made for a uni project for the module "Software Development 3" in the third semester of the course "BSc Medieninformatik" (engl.: "Computer Science and Media") at [Hochschule der Medien / Stuttgart Media University](https://www.hdm-stuttgart.de/).
 This is a wiki page dedicated to information needed for the submission of this project.
 
+# Requirements
+
+Before we started with our project, we decided on some requirements (german: "Anforderungen") we wanted to implement. Afterwards, we categorized them into the following categories:
+
+- Basic requirements (german: "Fachliche Anforderungen", we didn't find a better english translation...)
+- Technical requirements (german: "technische Anforderungen")
+- Non-Functional requirements (german: "nicht-funktionale Anforderungen"
+
+## 1. Basic requirements
+
+1. Recipe Overview
+2. View recipes
+3. Add recipes
+4. Search recipes
+5. Easy configuration
+
+## 2. Technical requirements
+
+1. Separated front- and backend 
+2. REST-API with Spring Boot
+3. NoSQL-Database (MongoDB)
+4. YAML-Configuration using SnakeYAML (implements 1.5.)
+5. Docker Containerization
+6. Environment variabel support (implements 1.5.)
+
+## 3. Non-functional requirements
+
+1. accessible colors
+2. logging using SLF4J in the backend
+
+The vagueness of these requirements was on-purpose as we were unsure about our technology choices because we never worked with Spring nor Spring Boot and haven't had much experience in React. Nonetheless, we are proud to say that we did implement all our initial requirements and even added features on the going, such as User Management through OIDC (which we already thought of implementing when we began, but left out to not overwhelm ourselves).
+
 # Git workflow
 
 We decided to go for the git flow principle. So, our typical workflow looks like this:
