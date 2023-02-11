@@ -240,6 +240,31 @@ Therefore, one needs to implement a class outlining the way such a mongoDB docum
 
 Our documents are defined within the package com.mealtiger.backend.database.model, while our repositories are defined in the package com.mealtiger.backend.database.repository.
 
- 
+# Known Issues
+
+## Backend
+
+- Image Conversion is a bit slow (especially true for lossy webp images due to its implementation in java rather than C) - we have not found a way to improve it significantly (however we managed to get the time down by about 50% through our optimizations)
+
+## Frontend
+
+# Reflection
+
+## Backend
+
+### Spring / Spring Boot
+We probably would have been better of if we didn't use Spring and Spring Boot. Becoming acquainted with Spring took a long time and we could have worked more efficiently if we just used plain java.
+
+### Image optimization
+
+Image Optimization is not something one wants to do in Java. 
+
+It was really hard to find feasible libraries for what we wanted to achieve and it still isn't perfect (see: Known Issues). This is on one hand due to the lack of WebP support in most libraries and on the other hand it is due to the absence of good documentation for the solutions we did find (i.e. ImageIO and Scrimage). 
+
+However, there are commercial solutions that would have sufficed with what we wanted to do (see: [JDeli](https://www.idrsolutions.com/jdeli/)) - but these were not feasible to us due to our open source approach and due to the atrociously high price tag (at least for a few CS students doing a uni project) on some solutions.
+
+## Frontend
+
+Coming Soon...
 
 
