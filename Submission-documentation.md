@@ -97,11 +97,27 @@ These two independent container images can be pulled from the following URIs:
 - development: `ghcr.io/meal-tiger/meal-tiger-backend:development` 
 - main: `ghcr.io/meal-tiger/meal-tiger-backend:main`
 
+# Clean Code
+
+We adhered to the SOLID principles in all of our object-oriented code (i.e. the backend; we tried to adhere to their basic idea wherever possible in the frontend code as well, but there are limitations to implementing the aspects of SOLID other than "Single responsibility" and the "Open-closed principle"). One can see this in our separation of view and controller in the "com.mealtiger.backend.rest"-package, the consequent encapsulation and the use of interfaces wherever reasonable. 
+
+# Documentation
+
+Almost every aspect of our application(s) is documented. However, they can all be found in their distinct places:
+
+- Backend setup and configuration: This GitHub-Wiki
+- Frontend setup and configuration: GitHub-Wiki in the [Frontend-Repository](https://github.com/Meal-Tiger/Meal-Tiger-Frontend)
+- API Documentation: This GitHub-Wiki and [Swagger](https://docs.meal-tiger.knoepfle.dev)
+- Changelogs: The respective repository
+- Releases: Release category of each repository and through the GitHub container registry
+- Comments: Within the code and through generating the javadocs
+- Submission documentation: This GitHub-Wiki-Page
+
 # API Decisions
 
 The API documentation can be found on the REST API page in this wiki.
 However, we want to elaborate our decisions about the API.
- 
+
 We chose to use a synchronous API because it fits our use-case better in many ways:
 - We need reliable answers from the server
 - We do not have a real-time application like a game that needs as many updates as possible
