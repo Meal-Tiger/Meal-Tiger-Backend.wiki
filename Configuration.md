@@ -32,6 +32,7 @@ More information about the configuration properties can be obtained through the 
 |-------------	|------------------------------	|----------------------	|--------------	|----------------------------------------------------------------------------------------------------------------------------------------	|
 | auth.yml | oidc.enableOIDCAuthentication | OIDC_AUTHENTICATION_ENABLED | true | true, false |
 | auth.yml | oidc.authenticationProviderURL | OIDC_AUTHENTICATION_PROVIDER_URL | empty string | any valid url |
+| auth.yml | oidc.authenticationProvider | OIDC_AUTHENTICATION_PROVIDER | "KEYCLOAK" | "KEYCLOAK" |
 | auth.yml | oidc.clientID | OIDC_CLIENT_ID | "mealtiger" | any valid client id |
 | auth.yml | oidc.adminRole | OIDC_ADMIN_ROLE | "ADMIN" | any valid open id connect role string |
 
@@ -49,8 +50,11 @@ More information about the configuration properties can be obtained through the 
 | Config file 	| Parameter                    	| Environment variable 	| Default      	| Possible values                                                                                                                        	|
 |-------------	|------------------------------	|----------------------	|--------------	|----------------------------------------------------------------------------------------------------------------------------------------	|
 | image.yml | webp.enabled | n/a | true | true, false |
-| image.yml | webp.compressionType | n/a | "DEFAULT" | "DEFAULT", "LOSSLESS" |
+| image.yml | webp.compressionType | n/a | "DEFAULT" | "DEFAULT", "LOSSLESS", "CUSTOM", "CUSTOM_LOSSLESS" |
 | image.yml | webp.qualityWeighting | n/a | 1.0 | 0.1-1.0 |
+| image.yml | webp.compressionFactor | n/a | 75 | 0-100 |
+| image.yml | webp.compressionMethod | n/a | 4 | 0-6 |
+| image.yml | webp.losslessSpeedFactor | n/a | 6 | 0-9 |
 | image.yml | jpeg.enabled | n/a | true | true, false |
 | image.yml | jpeg.compressionQuality | n/a | "75.0" | 1.0-100.0 |
 | image.yml | jpeg.qualityWeighting | n/a | 0.9 | 0.1-1.0 |
