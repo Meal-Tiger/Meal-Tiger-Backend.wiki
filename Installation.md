@@ -94,6 +94,35 @@ server {
 
 ## Containerized (Docker/Podman) [Recommended]
 
+### Dockerfile for custom Keycloak image
+
+```Dockerfile
+FROM quay.io/keycloak/keycloak:latest as builder
+
+ENV KC_HEALTH_ENABLED=true
+ENV KC_METRICS_ENABLED=true
+
+ENV KC_DB=postgres
+
+WORKDIR /opt/keycloak
+RUN /opt/keycloak/bin/kc.sh build
+
+FROM quay.io/keycloak/keycloak:latest
+COPY --from=builder /opt/keycloak/ /opt/keycloak/
+
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start --proxy=edge", "--db=postgres"]
+```
+
+### Building the keycloak image
+
+#### Docker
+
+`docker build . --tag keycloak-custom`
+
+#### Podman
+
+`podman build . --tag keycloak-custom`
+
 ### Docker Compose File for whole application
 
 ```yaml
@@ -180,7 +209,7 @@ services:
   # KEYCLOAK #
   ###########
   keycloak:
-      image: keycloak-custom-dev:latest
+      image: keycloak-custom:latest
       volumes:
         - ${KEYCLOAK_THEME_VOLUME}:/opt/keycloak/themes
       networks:
