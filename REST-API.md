@@ -855,7 +855,7 @@ components:
   schemas:
     RecipeId:
       description: The unique identifier of a recipe
-      type: integer
+      type: string
     RecipeRequest:
       type: object
       required:
