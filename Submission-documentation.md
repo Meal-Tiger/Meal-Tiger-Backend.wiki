@@ -244,7 +244,7 @@ Our documents are defined within the package com.mealtiger.backend.database.mode
 
 ## Backend
 
-- Image Conversion is a bit slow (especially true for lossy webp images due to its implementation in java rather than C) - we have not found a way to improve it significantly (however we managed to get the time down by about 50% through our optimizations)
+- Image Conversion is a bit slow (especially true for reading and writing lossy webp images) - we have not found a way to improve it significantly (however we managed to get the time down by about 50% through our optimizations)
 
 ## Frontend
 
