@@ -47,7 +47,7 @@ paths:
           required: false
           description: defines maximum items per page.
         - in: query
-          name: page.
+          name: page
           schema:
             type: integer
           required: false
