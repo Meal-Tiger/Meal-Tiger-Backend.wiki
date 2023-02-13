@@ -289,11 +289,14 @@ Our documents are defined within the package com.mealtiger.backend.database.mode
 
 ## Frontend
 
+- We couldn't uniformly decide on a way to do the pagination indicators on the bottom of some pages. Therefore, there still remains an issue for that in the frontend repository. [Meal-Tiger-Frontend#221](https://github.com/Meal-Tiger/Meal-Tiger-Frontend/issues/221)
+
 # Reflection
 
 ## Backend
 
 ### Spring / Spring Boot
+
 We probably would have been better of if we didn't use Spring and Spring Boot. Becoming acquainted with Spring took a long time and we could have worked more efficiently if we just used plain java.
 
 ### Image optimization
@@ -306,6 +309,15 @@ However, there are commercial solutions that would have sufficed with what we wa
 
 ## Frontend
 
-Coming Soon...
+### Git flow
 
+Due to communication issues, we didn't properly adhere to our Git workflow. As soon as we noticed the problem, we discussed and solved it. So, the latest contributions should all be adhering the described Git workflow. We also decided to activate certain branch protections on our Frontend repository and prohibited some action that way.
+
+### CSS
+
+GitHub itself classifies our Frontend project as a "CSS-Project". That pretty much sums up how much work went into coding and how much work went into tediously styling the website due to the lack of features in vanilla css. In the future, we might look into using CSS Preprocessors such as Sass or even complete frameworks such as TailwindCSS or Bootstrap.
+
+### Dependency on Backend
+
+The strong dependency on the backend prohibited parallel development to a certain degree. We might look into defining more granular milestones in order to better work together between teams.
 
