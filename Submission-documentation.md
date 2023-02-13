@@ -148,6 +148,47 @@ Nonetheless, we achieved a - what we would call - acceptable unit test coverage 
 
 We used JEST and the React testing library for testing our components. How these tests can be run is documented in the Frontend-Repository's wiki.
 
+# UI
+
+All requests to the backend are executed asynchronously via fetch API and rendered upon receiving the server response.
+For this purpose, asynchronous functions for data exchange with the backend are defined in the API wrapper.
+These functions are used in React hooks developed for the project.
+
+## Example:
+
+```
+export async function getUser() {
+	let res = await fetch(`${api_url}/user`, {
+		headers: {
+			'Authorization': `Bearer ${await getAccessToken()}`
+		}
+	});
+	let error = null;
+	let data = null;
+	if (!res.ok) {
+		error = await createError(res);
+		data = getAnonUser(0);
+	}
+	else data = await res.json();
+
+	return [data, error];
+}
+
+export function useGetUser(){
+	const [error, setError] = useState(null);
+	const [data, setData] = useState(null);
+
+	useEffect(() => {
+		getUser().then(([data, error]) => {
+			setData(data);
+			setError(error);
+		});
+	}, []);
+
+	return [data, error];
+}
+```
+
 # API Decisions
 
 The API documentation can be found on the REST API page in this wiki.
