@@ -187,7 +187,7 @@ paths:
       security:
         - OpenID: []
       responses:
-        '200':
+        '204':
           description: Recipe deleted successfully
         '401':
           description: User is not logged in
@@ -380,7 +380,7 @@ paths:
       security:
         - OpenID: []
       responses:
-        '200':
+        '204':
           description: Rating deleted successfully
         '401':
           description: User is not logged in
@@ -548,7 +548,7 @@ paths:
       security:
         - OpenID: []
       responses:
-        '200':
+        '204':
           description: Image deleted successfully
         '401':
           description: User is not logged in
@@ -665,7 +665,7 @@ paths:
             required: false
             description: defines maximum items per page.
           - in: query
-            name: page.
+            name: page
             schema:
               type: integer
             required: false
@@ -753,7 +753,7 @@ paths:
             required: false
             description: defines maximum items per page.
           - in: query
-            name: page.
+            name: page
             schema:
               type: integer
             required: false
