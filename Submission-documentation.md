@@ -156,7 +156,7 @@ These functions are used in React hooks developed for the project.
 
 ## Example:
 
-```
+```javascript
 export async function getUser() {
 	let res = await fetch(`${api_url}/user`, {
 		headers: {
