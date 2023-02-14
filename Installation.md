@@ -249,3 +249,7 @@ volumes:
     - Backend (api.yourdomain.com)
     - Frontend (www.yourdomain.com)
 4. Restart the application stack. Now, everything should run as intended.
+
+## Information about frontend-backend compatibility
+
+The Meal-Tiger-Frontend generally requires a backend >= 2.0.0. The backend versions up to 2.0.0 can be seen as standalone products with no frontend solution. It is advisable to always use the most recent versions to be sure to get the newest features, bug fixes and security updates. Also, compatibility between the respective most recent versions of Meal-Tiger-Backend and Meal-Tiger-Frontend is guaranteed.
