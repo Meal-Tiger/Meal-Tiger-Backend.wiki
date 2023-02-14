@@ -568,6 +568,8 @@ paths:
       operationId: getOwnUserInformation
       tags:
         - user
+      security:
+        - OpenID: []
       responses:
         '200':
           description: User Information successfully retrieved
@@ -594,6 +596,8 @@ paths:
       operationId: createProfile
       tags:
         - user
+      security:
+        - OpenID: []
       requestBody:
         required: true
         content:
@@ -620,6 +624,8 @@ paths:
       operationId: editProfile
       tags:
         - user
+      security:
+        - OpenID: []
       requestBody:
         required: true
         content:
@@ -674,6 +680,8 @@ paths:
       operationId: getOwnRecipes
       tags:
         - user
+      security:
+        - OpenID: []
       responses:
         '200':
           description: Recipes retrieved successfully
@@ -701,6 +709,8 @@ paths:
       operationId: getOwnImages
       tags:
         - user
+      security:
+        - OpenID: []
       responses:
         '200':
           description: Images retrieved successfully
