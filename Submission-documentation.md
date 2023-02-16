@@ -82,13 +82,15 @@ However, we also create tags and github releases with ready-made jar-packages.
 
 # CI/CD
 
+## Backend
+
 We have two GitHub Action workflow implemented. These are the following:
 
-## Java CI with maven [maven.yml]
+### Java CI with maven [maven.yml]
 
 This GitHub Action Workflow builds our project after every push and whenever a pull request is created or updated. This way, it is guaranteed that our project can always be built and works as intended.
 
-## Docker Image Automation [docker.yml]
+### Docker Image Automation [docker.yml]
 
 This GitHub Action Workflow automatically builds our project and creates a container image from it to deploy it in a container environment (i.e. Docker or Podman). This workflow is only run when pull requests are merged into main or development. 
 
@@ -96,6 +98,18 @@ These two independent container images can be pulled from the following URIs:
 
 - development: `ghcr.io/meal-tiger/meal-tiger-backend:development` 
 - main: `ghcr.io/meal-tiger/meal-tiger-backend:main`
+
+## Frontend
+
+In the frontend repository we used to GitHub Actions workflows. 
+
+### Build automation [build.yml]
+
+This workflow automatically builds a docker image of the frontend. Usage is similar to backend. More info in frontend wiki.
+
+### Test automation [test.yml]
+
+This workflow automatically tests the code using ESLint and our component tests.
 
 # Clean Code
 
@@ -356,6 +370,7 @@ Our documents are defined within the package com.mealtiger.backend.database.mode
 ## Frontend
 
 - We couldn't uniformly decide on a way to do the pagination indicators on the bottom of some pages. Therefore, there still remains an issue for that in the frontend repository. [Meal-Tiger-Frontend#221](https://github.com/Meal-Tiger/Meal-Tiger-Frontend/issues/221)
+- The headings are not in order. This is a problem for SEO Optimization, so it was not a problem of priority for us. The issue still remains in the frontend repository. [Meal-Tiger-Frontend#286](https://github.com/Meal-Tiger/Meal-Tiger-Frontend/issues/286)
 
 # Features we could not finish in time
 
