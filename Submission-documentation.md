@@ -127,7 +127,9 @@ Our application can be built as a (layered) JAR-File, which can be retrieved by 
 
 We used npm for build management. How to run and build the frontend application is descriped in the Frontend-Repository's wiki and README file.
 
-### Testing
+# Testing
+
+## Backend
 
 We also used maven to control our testing. There are a few commands to run our tests and/or get informations about them.
 
@@ -135,7 +137,7 @@ Running unit tests: `mvn test`
 Running integration tests: `mvn verify`
 Getting jacoco code coverage report: `mvn test jacoco:report` or `mvn verify jacoco:report`, respectively
 
-#### Test coverage
+### Test coverage
 
 We tried to maximize test coverage (of course without sacrificing test thoroughness). However, there were some obstacles in the way:
 
