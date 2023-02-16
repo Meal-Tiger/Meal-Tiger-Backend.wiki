@@ -227,6 +227,8 @@ Note: Although technically every OpenID Connect Provider is compatible with our 
 
 ### Class Diagram
 
+Note: Open the diagram in a new tab to get a better view of it...
+
 ![ClassDiagram](https://user-images.githubusercontent.com/44505808/218509486-1e7bee8a-f8e9-4631-b7c7-8d4afb795480.svg)
 
 ### Image Processing
