@@ -355,6 +355,17 @@ Our documents are defined within the package com.mealtiger.backend.database.mode
 
 - We couldn't uniformly decide on a way to do the pagination indicators on the bottom of some pages. Therefore, there still remains an issue for that in the frontend repository. [Meal-Tiger-Frontend#221](https://github.com/Meal-Tiger/Meal-Tiger-Frontend/issues/221)
 
+# Features we could not finish
+
+## Backend
+
+- The Administration feature ("Users with the admin role can do anything") isn't implemented for the RatingAPI and UserAPI.
+
+## Frontend
+
+- The Administration feature isn't implemented at all. I.e. an admin has to use the raw API to administrate recipes and images. However, they can use the RecipeEditor through the /recipe/:recipeId/edit path.
+- Ratings cannot be deleted, just added and edited
+
 # Reflection
 
 ## Backend
