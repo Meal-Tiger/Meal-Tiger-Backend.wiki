@@ -249,10 +249,10 @@ To conveniently construct the different DTOs for our database objects, we decide
 
 ## Frontend architecture
 
-Because the frontend is written in React (which uses functional components when using modern patterns), a class diagram pretty useless and complicated. 
+Because the frontend is written in React (which uses functional components when using modern patterns), a class diagram would be pretty useless and complicated. 
 Therefore, we'll provide a textual description of the relations in the frontend:
 
-We always just declared one component per javascript-file. This is on one hand for a better overview over the existing components but also because this makes it way easier to reuse components when needed. The entry point for the frontend application is the index.js file. It refers to the App.js file which includes a BrowserRouter with all our routes and the corresponding components. These are:
+We always just declared one component per javascript-file. On one hand, this makes for a better overview over the existing components but also  makes it way easier to reuse components ("modules") when needed. The entry point for the frontend application is the index.js file. It refers to the App.js file which includes a BrowserRouter with all our routes and the corresponding components. These are:
 
 - / for the recipe overview
 - /imprint for the imprint
@@ -291,7 +291,7 @@ Besides the modules there are components that are intended to only be used for o
     - ProfileImageInput for the selection of images
 - RecipeEditor
     - IngredientsContainerEditable for the selection of ingredients
-- RecipeFulLView for viewing recipes in detail
+- RecipeFullView for viewing recipes in detail
     - ImageSlider for the display of the images of a recipe
     - RatingEditor for editing and submitting ratings
     - RatingSection for displaying ratings
