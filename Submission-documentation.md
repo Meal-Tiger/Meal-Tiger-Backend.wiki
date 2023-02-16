@@ -243,25 +243,25 @@ Note: Although technically every OpenID Connect Provider is compatible with our 
 
 ### Package Overview (without relations for better readability)
 
-![Packages](https://user-images.githubusercontent.com/44505808/218279823-2b4d2b0b-4c1a-41de-957a-e3242ca87406.png)
+![Packages](https://user-images.githubusercontent.com/44505808/219504382-79b2ecaa-739a-4ad6-98f0-e28858943e79.png)
 
 ### Class Diagram
 
 Note: Open the diagram in a new tab to get a better view of it...
 
-![ClassDiagram](https://user-images.githubusercontent.com/44505808/218509486-1e7bee8a-f8e9-4631-b7c7-8d4afb795480.svg)
+![Class Diagram](https://user-images.githubusercontent.com/44505808/218509486-1e7bee8a-f8e9-4631-b7c7-8d4afb795480.svg)
 
 ### Image Processing
 
 For image processing we used a factory pattern. The ImageAdapter Interface is implemented by each adapter implementing a different image format. Once implemented they can be constructed though the ImageAdapterFactory. However, as we use the Spring Framework we don't call the Factory nor its methods ourselves but rather tell Spring how to construct the beans itself. We explain how that works down below.
 
-![ImageIO](https://user-images.githubusercontent.com/44505808/219455124-d03c521e-b6d7-4cf7-86d9-6830e38abc5f.png)
+![ImageIO Class Diagram](https://user-images.githubusercontent.com/44505808/219455124-d03c521e-b6d7-4cf7-86d9-6830e38abc5f.png)
 
 ### Request - Response Interfaces
 
 To conveniently construct the different DTOs for our database objects, we decided to implement interfaces which declare methods that convert one object into another one. We could have done that through the Converter-scheme Spring uses (as seen in the [com.mealtiger.backend.authentication.CustomJwtAuthenticationConverter](https://github.com/Meal-Tiger/Meal-Tiger-Backend/blob/main/src/main/java/com/mealtiger/backend/authentication/CustomJwtAuthenticationConverter.java) class) but decided for a more vanilla java style as it would provide more ease of use and would be more expandable later on.
 
-![ModelInterfaces](https://user-images.githubusercontent.com/44505808/219455167-a0d26517-334c-4462-88cd-a2fb51b3d84a.png)
+![Model Interfaces Class Diagram](https://user-images.githubusercontent.com/44505808/219455167-a0d26517-334c-4462-88cd-a2fb51b3d84a.png)
 
 ## Frontend architecture
 
