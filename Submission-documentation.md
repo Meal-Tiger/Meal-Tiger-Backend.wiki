@@ -355,7 +355,7 @@ Our documents are defined within the package com.mealtiger.backend.database.mode
 
 - We couldn't uniformly decide on a way to do the pagination indicators on the bottom of some pages. Therefore, there still remains an issue for that in the frontend repository. [Meal-Tiger-Frontend#221](https://github.com/Meal-Tiger/Meal-Tiger-Frontend/issues/221)
 
-# Features we could not finish
+# Features we could not finish in time
 
 ## Backend
 
