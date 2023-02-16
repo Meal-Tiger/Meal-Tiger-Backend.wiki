@@ -233,13 +233,13 @@ Note: Although technically every OpenID Connect Provider is compatible with our 
 
 For image processing we used a factory pattern. The ImageAdapter Interface is implemented by each adapter implementing a different image format. Once implemented they can be constructed though the ImageAdapterFactory. However, as we use the Spring Framework we don't call the Factory nor its methods ourselves but rather tell Spring how to construct the beans itself. We explain how that works down below.
 
-![Image Processing](https://user-images.githubusercontent.com/44505808/215537678-b7d1cf77-d6c8-42ee-9bad-9e5e8ad13594.png)
+![ImageIO](https://user-images.githubusercontent.com/44505808/219455124-d03c521e-b6d7-4cf7-86d9-6830e38abc5f.png)
 
 ### Request - Response Interfaces
 
 To conveniently construct the different DTOs for our database objects, we decided to implement interfaces which declare methods that convert one object into another one. We could have done that through the Converter-scheme Spring uses (as seen in the [com.mealtiger.backend.authentication.CustomJwtAuthenticationConverter](https://github.com/Meal-Tiger/Meal-Tiger-Backend/blob/main/src/main/java/com/mealtiger/backend/authentication/CustomJwtAuthenticationConverter.java) class) but decided for a more vanilla java style as it would provide more ease of use and would be more expandable later on.
 
-![Respone and Request interfaces](https://user-images.githubusercontent.com/44505808/215538480-e7c5bb2b-9cb2-45a5-8b07-64049efc3782.png)
+![ModelInterfaces](https://user-images.githubusercontent.com/44505808/219455167-a0d26517-334c-4462-88cd-a2fb51b3d84a.png)
 
 # The Spring Framework and Spring Boot
 
