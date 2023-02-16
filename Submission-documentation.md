@@ -148,6 +148,10 @@ Nonetheless, we achieved a - what we would call - acceptable unit test coverage 
 
 We used JEST and the React testing library for testing our components. How these tests can be run is documented in the Frontend-Repository's wiki.
 
+### Details
+
+All tests are located in the \_\_tests__ directory. Almost every component is tested. Although, we didn't focus on component tests in the frontend as much as we did focus on unit and integration tests in the backend, we tried to test almost all components at least superficially just to know whenever something breaks.
+
 # UI
 
 All requests to the backend are executed asynchronously via fetch API and rendered upon receiving the server response.
@@ -242,6 +246,60 @@ For image processing we used a factory pattern. The ImageAdapter Interface is im
 To conveniently construct the different DTOs for our database objects, we decided to implement interfaces which declare methods that convert one object into another one. We could have done that through the Converter-scheme Spring uses (as seen in the [com.mealtiger.backend.authentication.CustomJwtAuthenticationConverter](https://github.com/Meal-Tiger/Meal-Tiger-Backend/blob/main/src/main/java/com/mealtiger/backend/authentication/CustomJwtAuthenticationConverter.java) class) but decided for a more vanilla java style as it would provide more ease of use and would be more expandable later on.
 
 ![ModelInterfaces](https://user-images.githubusercontent.com/44505808/219455167-a0d26517-334c-4462-88cd-a2fb51b3d84a.png)
+
+## Frontend architecture
+
+Because the frontend is written in React (which uses functional components when using modern patterns), a class diagram pretty useless and complicated. 
+Therefore, we'll provide a textual description of the relations in the frontend:
+
+We always just declared one component per javascript-file. This is on one hand for a better overview over the existing components but also because this makes it way easier to reuse components when needed. The entry point for the frontend application is the index.js file. It refers to the App.js file which includes a BrowserRouter with all our routes and the corresponding components. These are:
+
+- / for the recipe overview
+- /imprint for the imprint
+- /privacy for the privacy page
+- /page/:page for viewing different pages of recipes
+- /recipe/:recipeId for viewing a recipe in detail
+- /recipe/:recipeId/edit for editing a recipe
+- /search/:query/page/:page for searching all recipes
+- /add-recipe for adding recipes
+- /my-recipes for looking up all recipes of the logged in user
+- /my-images for looking up all images of the logged in user
+- /profile for viewing the profile of the logged in user
+
+### Modules
+
+We used the term modules for any components and functions we might want to reuse more than once. These are:
+
+- Difficulty for the difficulty display using the burger logo
+- ErrorBoundary for error handling within defined boundaries (the only component implemented as a class)
+- Modal for displaying error message or informational popups
+- Pagination for the page number ribbon on the bottom of paginated results
+- Throbber for the throbber used all over the application
+- api.js for all React Hooks regarding API access
+- events.js for defining events that span the complete application
+- oidc.js for every call going out to the OIDC Authentication Provider and managing the login status
+
+### Components
+
+Besides the modules there are components that are intended to only be used for one specific usecase. These are:
+
+- Navbar
+    - Dropdown for the dropdown element
+    - Searchbar
+    - Usermenu which defines all items displayed in the dropdown element
+- Profile
+    - ProfileImageInput for the selection of images
+- RecipeEditor
+    - IngredientsContainerEditable for the selection of ingredients
+- RecipeFulLView for viewing recipes in detail
+    - ImageSlider for the display of the images of a recipe
+    - RatingEditor for editing and submitting ratings
+    - RatingSection for displaying ratings
+    - RecipeDescription for displaying the recipe description
+- RecipeOverview to view multiple recipes
+    - RecipeCard for displaying a single recipe
+- UserImages for displaying a user's images (my-images)
+- UserRecipes for displaying a user's recipes (my-recipes)
 
 # The Spring Framework and Spring Boot
 
