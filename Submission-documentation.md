@@ -152,6 +152,8 @@ We also used maven to control our testing. There are a few commands to run our t
 - Running all tests: `mvn verify`
 - Getting jacoco code coverage report: `mvn test jacoco:report` or `mvn failsafe:integration-test jacoco:report`, respectively
 
+Note: For integration testing you need to have a mongodb and an oidc authentication provider configured.
+
 ### Test coverage
 
 We tried to maximize test coverage (of course without sacrificing test thoroughness). However, there were some obstacles in the way:
