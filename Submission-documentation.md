@@ -369,11 +369,12 @@ Our documents are defined within the package com.mealtiger.backend.database.mode
 ## Backend
 
 - Image Conversion is a bit slow (especially true for reading and writing lossy webp images) - we have not found a way to improve it significantly (however we managed to get the time down by about 50% through our optimizations)
+- Not all possible errors have valid error messages.
 
 ## Frontend
 
 - We couldn't uniformly decide on a way to do the pagination indicators on the bottom of some pages. Therefore, there still remains an issue for that in the frontend repository. [Meal-Tiger-Frontend#221](https://github.com/Meal-Tiger/Meal-Tiger-Frontend/issues/221)
-- The headings are not in order. This is a problem for SEO Optimization, so it was not a problem of priority for us. The issue still remains in the frontend repository. [Meal-Tiger-Frontend#286](https://github.com/Meal-Tiger/Meal-Tiger-Frontend/issues/286)
+- The headings are not in order. This is a problem for Search Engine Optimization, so it was not a problem of priority for us. The issue still remains in the frontend repository. [Meal-Tiger-Frontend#286](https://github.com/Meal-Tiger/Meal-Tiger-Frontend/issues/286)
 
 # Features we could not finish in time
 
