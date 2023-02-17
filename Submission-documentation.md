@@ -147,9 +147,10 @@ We used npm for build management. How to run and build the frontend application 
 
 We also used maven to control our testing. There are a few commands to run our tests and/or get informations about them.
 
-Running unit tests: `mvn test`
-Running integration tests: `mvn verify`
-Getting jacoco code coverage report: `mvn test jacoco:report` or `mvn verify jacoco:report`, respectively
+- Running unit tests: `mvn test`
+- Running integration tests: `mvn failsafe:integration-test`
+- Running all tests: `mvn verify`
+- Getting jacoco code coverage report: `mvn test jacoco:report` or `mvn failsafe:integration-test jacoco:report`, respectively
 
 ### Test coverage
 
