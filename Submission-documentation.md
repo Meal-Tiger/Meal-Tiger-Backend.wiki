@@ -410,7 +410,7 @@ Due to communication issues, we didn't properly adhere to our Git workflow. As s
 
 ### CSS
 
-GitHub itself classifies our Frontend project as a "CSS-Project". That pretty much sums up how much work went into coding and how much work went into tediously styling the website due to the lack of features in vanilla css. In the future, we might look into using CSS Preprocessors such as Sass or even complete frameworks such as TailwindCSS or Bootstrap.
+Until the latest release, GitHub itself classified our Frontend project as a "CSS-Project". That pretty much sums up how much work went into coding and how much work went into tediously styling the website due to the lack of features in vanilla css. In the future, we might look into using CSS Preprocessors such as Sass or even complete frameworks such as TailwindCSS or Bootstrap.
 
 ### Dependency on Backend
 
